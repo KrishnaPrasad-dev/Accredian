@@ -16,3 +16,8 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Force SWC for dev, Turbopack for production
+if (process.env.NODE_ENV !== "production") {
+  delete (nextConfig as any).turbopack;
+}

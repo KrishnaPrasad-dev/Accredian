@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 import {
   AUDIENCE,
@@ -49,13 +50,40 @@ export function EnterprisePage() {
   const [formState, setFormState] = useState<EnquiryForm>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
+  const [submitType, setSubmitType] = useState<"success" | "error" | null>(null);
 
   const faqGroup = FAQ_CATEGORIES.find((category) => category.name === selectedCategory) ?? FAQ_CATEGORIES[0];
 
+  function validateForm(values: EnquiryForm) {
+    if (!values.name.trim() || !values.email.trim() || !values.company.trim() || !values.message.trim()) {
+      return "Please fill all form fields.";
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(values.email.trim())) {
+      return "Please enter a valid email address.";
+    }
+
+    if (values.message.trim().length < 10) {
+      return "Please add a slightly longer message so our team can help better.";
+    }
+
+    return "";
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitting(true);
     setSubmitMessage("");
+    setSubmitType(null);
+
+    const validationError = validateForm(formState);
+    if (validationError) {
+      setSubmitType("error");
+      setSubmitMessage(validationError);
+      return;
+    }
+
+    setSubmitting(true);
 
     try {
       const response = await fetch("/api/enquiry", {
@@ -63,18 +91,26 @@ export function EnterprisePage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formState),
+        body: JSON.stringify({
+          name: formState.name.trim(),
+          email: formState.email.trim(),
+          company: formState.company.trim(),
+          message: formState.message.trim(),
+        }),
       });
 
       const payload = (await response.json()) as { message?: string };
 
       if (!response.ok) {
+        setSubmitType("error");
         setSubmitMessage(payload.message ?? "Could not submit form.");
       } else {
+        setSubmitType("success");
         setSubmitMessage(payload.message ?? "Thanks! We will get back to you shortly.");
         setFormState(INITIAL_FORM);
       }
     } catch {
+      setSubmitType("error");
       setSubmitMessage("Network issue. Please try again.");
     } finally {
       setSubmitting(false);
@@ -103,6 +139,7 @@ export function EnterprisePage() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                aria-current={activeSection === item.id ? "page" : undefined}
                 className={`border-b-2 pb-1 text-sm font-semibold transition ${
                   activeSection === item.id
                     ? "border-[#2a72da] text-[#2a72da]"
@@ -161,9 +198,12 @@ export function EnterprisePage() {
                   </div>
                 ))}
               </div>
-              <button className="mt-10 rounded-xl bg-[#2a72da] px-8 py-4 text-xl font-bold text-white shadow-md transition hover:bg-[#1f64c6]">
+              <a
+                href="#footer"
+                className="mt-10 inline-flex rounded-xl bg-[#2a72da] px-8 py-4 text-xl font-bold text-white shadow-md transition hover:bg-[#1f64c6]"
+              >
                 Enquire Now
-              </button>
+              </a>
             </div>
 
             <div className="relative min-h-[280px] bg-[radial-gradient(circle_at_20%_20%,#ffffff_0%,#d7e0ec_40%,#c5d2e3_100%)]">
@@ -235,12 +275,15 @@ export function EnterprisePage() {
             <div className="grid gap-5 lg:grid-cols-4">
               {SEGMENTS.map((segment) => (
                 <article key={segment.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  <div
-                    role="img"
-                    aria-label={segment.title}
-                    className="h-48 w-full bg-cover bg-center"
-                    style={{ backgroundImage: `url(${segment.image})` }}
-                  />
+                  <div className="relative h-48 w-full">
+                    <Image
+                      src={segment.image}
+                      alt={segment.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="px-5 py-6 text-center">
                     <p className="text-3xl font-black tracking-tight text-[#2a72da]">{segment.title}</p>
                     <p className="mt-3 text-lg leading-relaxed text-slate-700">{segment.detail}</p>
@@ -307,6 +350,8 @@ export function EnterprisePage() {
               {FAQ_CATEGORIES.map((category) => (
                 <button
                   key={category.name}
+                  type="button"
+                  aria-pressed={selectedCategory === category.name}
                   onClick={() => {
                     setSelectedCategory(category.name);
                     setOpenQuestion(category.questions[0].q);
@@ -328,6 +373,8 @@ export function EnterprisePage() {
                 return (
                   <article key={entry.q} className="rounded-xl border border-slate-200 p-4">
                     <button
+                      type="button"
+                      aria-expanded={isOpen}
                       className="flex w-full items-center justify-between gap-3 text-left text-xl font-bold text-slate-900"
                       onClick={() => setOpenQuestion((prev) => (prev === entry.q ? "" : entry.q))}
                     >
@@ -438,7 +485,11 @@ export function EnterprisePage() {
               >
                 {submitting ? "Submitting..." : "Submit"}
               </button>
-              {submitMessage ? <p className="text-sm text-slate-700">{submitMessage}</p> : null}
+              {submitMessage ? (
+                <p className={`text-sm ${submitType === "error" ? "text-red-600" : "text-emerald-700"}`}>
+                  {submitMessage}
+                </p>
+              ) : null}
             </form>
           </div>
         </div>

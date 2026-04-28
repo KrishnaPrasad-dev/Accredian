@@ -13,8 +13,29 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Accredian Enterprise",
-  description: "Accredian Enterprise training and learning solutions",
+  title: "Accredian Enterprise | Corporate Training Solutions",
+  description:
+    "Accredian Enterprise helps organizations upskill teams with tailored corporate training, domain-led programs, and measurable learning outcomes.",
+  keywords: [
+    "Accredian",
+    "enterprise learning",
+    "corporate training",
+    "workforce upskilling",
+    "leadership training",
+    "gen ai training",
+  ],
+  openGraph: {
+    title: "Accredian Enterprise | Corporate Training Solutions",
+    description:
+      "Tailored enterprise training programs designed to build high-performance teams and measurable business impact.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Accredian Enterprise | Corporate Training Solutions",
+    description:
+      "Tailored enterprise training programs designed to build high-performance teams and measurable business impact.",
+  },
 };
 
 export default function RootLayout({

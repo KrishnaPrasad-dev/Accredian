@@ -1,15 +1,3 @@
-export const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "stats", label: "Stats" },
-  { id: "clients", label: "Clients" },
-  { id: "edge", label: "Accredian Edge" },
-  { id: "cat", label: "CAT" },
-  { id: "how-it-works", label: "How It Works" },
-  { id: "faqs", label: "FAQs" },
-  { id: "testimonials", label: "Testimonials" },
-] as const;
-
-
 import { Lightbulb, Zap, Users, Database, Settings, Globe, TrendingUp } from "lucide-react";
 
 export const ICON_MAP = {
@@ -21,6 +9,17 @@ export const ICON_MAP = {
   Globe,
   TrendingUp,
 } as const;
+
+export const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "stats", label: "Stats" },
+  { id: "clients", label: "Clients" },
+  { id: "edge", label: "Accredian Edge" },
+  { id: "cat", label: "CAT" },
+  { id: "how-it-works", label: "How It Works" },
+  { id: "faqs", label: "FAQs" },
+  { id: "testimonials", label: "Testimonials" },
+] as const;
 
 export const TRACK_RECORDS = [
   {
@@ -165,53 +164,53 @@ export const DELIVERY_STEPS = [
 
 export const FAQ_CATEGORIES = [
   {
-    name: "General",
+    name: "About the Course",
     questions: [
       {
-        q: "What are the benefits of Accredian's enterprise training?",
-        a: "Our training drives measurable ROI through tailored programs, expert guidance, and proven frameworks that enhance team performance.",
+        q: "What types of corporate training programs does Accredian offer?",
+        a: "Accredian offers leadership, product, data, operations, AI, and custom domain programs for enterprise teams.",
       },
       {
-        q: "Can I customize training programs for my organization?",
-        a: "Yes, all programs are fully customizable based on your team's skills, industry, and career goals.",
+        q: "What domain specializations are available?",
+        a: "Our specialization tracks include Product, Gen-AI, Leadership, Data, Operations, Digital Transformation, and Fintech.",
       },
       {
-        q: "What is the duration of training programs?",
-        a: "Durations vary from short-term certifications (2-4 weeks) to comprehensive courses (3-6 months), tailored to your needs.",
+        q: "Can programs be tailored for different employee levels?",
+        a: "Yes. We build tracks for freshers, mid-career professionals, and senior leadership teams.",
       },
     ],
   },
   {
-    name: "Delivery",
+    name: "About the Delivery",
     questions: [
       {
-        q: "What delivery formats are available?",
-        a: "We offer online, offline, hybrid, and on-demand formats to suit your team's convenience.",
+        q: "Do you offer online and offline delivery modes?",
+        a: "Yes. We run virtual, on-site, and hybrid delivery models based on your team's needs.",
       },
       {
-        q: "Is corporate mentoring included?",
-        a: "Yes, all enterprise programs include dedicated mentoring, guidance, and 1-on-1 support.",
+        q: "How long does a typical enterprise cohort run?",
+        a: "A cohort can range from 2 weeks to 12 weeks depending on depth, assessments, and capstone requirements.",
       },
       {
-        q: "How do you measure training effectiveness?",
-        a: "We use comprehensive assessments, real-world projects, and continuous feedback to track and improve learning outcomes.",
+        q: "How do you measure outcomes?",
+        a: "We align learning goals with role-based KPIs, pre-post assessments, and manager feedback loops.",
       },
     ],
   },
   {
-    name: "Support",
+    name: "About the Partnership",
     questions: [
       {
-        q: "What kind of support do you provide post-training?",
-        a: "We offer placement assistance, career guidance, and lifetime alumni support to ensure long-term success.",
+        q: "How do we get started with Accredian?",
+        a: "Share your business goals, audience, and timeline; our team proposes a custom training blueprint within days.",
       },
       {
-        q: "Can employees upskill in emerging technologies?",
-        a: "Absolutely, we offer cutting-edge courses in AI, data science, cloud, cybersecurity, and other in-demand fields.",
+        q: "Is there support after course completion?",
+        a: "Yes, we provide post-program office hours, progress reviews, and optional advanced learning pathways.",
       },
       {
-        q: "How do I get started with Accredian?",
-        a: "Simply reach out to our enterprise team, and we'll assess your needs and create a tailored learning roadmap.",
+        q: "Can we run a pilot batch before scaling?",
+        a: "Absolutely. Pilot cohorts are a common way to validate impact before enterprise-wide rollout.",
       },
     ],
   },
@@ -219,19 +218,13 @@ export const FAQ_CATEGORIES = [
 
 export const TESTIMONIALS = [
   {
-    company: "TechCorp",
-    quote: "Accredian's programs transformed our team's capabilities. We saw a 40% increase in productivity within 3 months.",
+    company: "ADP",
+    quote:
+      "We would like to thank Accredian for the wonderful support and beautiful journey. The team turned our vision into reality with unparalleled dedication and service.",
   },
   {
-    company: "InnovateLabs",
-    quote: "Exceptional training quality and personalized support. Our employees are more engaged and skilled.",
-  },
-  {
-    company: "GlobalFinance",
-    quote: "Best investment in our team's future. The ROI has been phenomenal.",
-  },
-  {
-    company: "DataDriven",
-    quote: "Outstanding curriculum and expert mentors. Highly recommended for enterprise teams.",
+    company: "BAYER",
+    quote:
+      "Accredian's commitment to excellence is unmatched. They consistently go the extra mile to ensure our needs are met and exceeded.",
   },
 ] as const;

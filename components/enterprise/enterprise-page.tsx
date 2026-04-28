@@ -10,12 +10,17 @@ import {
   EDGE_POINTS,
   FAQ_CATEGORIES,
   NAV_ITEMS,
-  PARTNERS,
+  PARTNER_LOGOS,
   SEGMENTS,
   TESTIMONIALS,
   TRACK_RECORDS,
 } from "./enterprise-data";
 import { useActiveSection } from "./use-active-section";
+
+const HERO_PRIMARY_IMAGE = "/imagehuman.png";
+const HERO_SECONDARY_IMAGE = "/acc.webp";
+const EDGE_IMAGE = "/accredian-edge-usp-v3.svg";
+const CAT_IMAGE = "/catV2.svg";
 
 type EnquiryForm = {
   name: string;
@@ -119,11 +124,11 @@ export function EnterprisePage() {
 
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/98 backdrop-blur">
+        <div className="mx-auto flex h-24 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#home" className="leading-none" onClick={() => setMenuOpen(false)}>
-            <p className="text-4xl font-black tracking-tighter text-[#2a72da]">accredian</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.24em] text-slate-500">credentials that matter</p>
+            <p className="text-3xl font-black tracking-tighter text-[#2a72da]">accredian</p>
+            <p className="mt-0.5 text-xs uppercase tracking-[0.24em] text-slate-400">credentials that matter</p>
           </a>
 
           <button
@@ -140,7 +145,7 @@ export function EnterprisePage() {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={activeSection === item.id ? "page" : undefined}
-                className={`border-b-2 pb-1 text-sm font-semibold transition ${
+                className={`border-b-2 pb-2 text-sm font-semibold transition ${
                   activeSection === item.id
                     ? "border-[#2a72da] text-[#2a72da]"
                     : "border-transparent text-slate-700 hover:text-slate-950"
@@ -206,11 +211,27 @@ export function EnterprisePage() {
               </a>
             </div>
 
-            <div className="relative min-h-[280px] bg-[radial-gradient(circle_at_20%_20%,#ffffff_0%,#d7e0ec_40%,#c5d2e3_100%)]">
+            <div className="relative min-h-[320px] overflow-hidden bg-[radial-gradient(circle_at_20%_20%,#ffffff_0%,#d7e0ec_40%,#c5d2e3_100%)] px-6 py-8 sm:px-10 sm:py-10">
               <div className="absolute inset-0 bg-[linear-gradient(120deg,transparent_10%,rgba(42,114,218,0.14)_100%)]" />
-              <div className="absolute bottom-10 left-10 right-10 rounded-3xl border border-white/60 bg-white/45 p-6 shadow-xl backdrop-blur-sm">
-                <p className="text-sm uppercase tracking-[0.2em] text-[#2a72da]">Enterprise Learning</p>
-                <p className="mt-2 text-2xl font-black text-slate-900">Program design that creates measurable impact.</p>
+              <div className="absolute left-6 top-6 rounded-2xl border border-white/70 bg-white/65 px-4 py-3 shadow-lg backdrop-blur-sm sm:left-8 sm:top-8">
+                <p className="text-xs font-black uppercase tracking-[0.24em] text-[#2a72da]">Enterprise Learning</p>
+                <p className="mt-1 max-w-xs text-lg font-bold text-slate-900">Program design that creates measurable impact.</p>
+              </div>
+              <div className="absolute bottom-6 right-6 rounded-2xl border border-white/70 bg-white/60 px-4 py-3 shadow-lg backdrop-blur-sm sm:bottom-8 sm:right-8">
+                <p className="text-xs font-black uppercase tracking-[0.24em] text-[#2a72da]">Trusted by teams</p>
+                <p className="mt-1 text-sm text-slate-700">Real people, real outcomes.</p>
+              </div>
+              <div className="absolute inset-x-8 bottom-8 top-20 rounded-[2rem] border border-white/80 bg-white/40 p-4 shadow-2xl backdrop-blur-sm sm:inset-x-10 sm:bottom-10 sm:top-24">
+                <div className="relative h-full min-h-[220px] flex items-center justify-center">
+                  <Image
+                    src="/imagehuman.png"
+                    alt="Enterprise Learning Professionals"
+                    width={340}
+                    height={260}
+                    className="object-contain drop-shadow-lg"
+                    priority
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -235,10 +256,25 @@ export function EnterprisePage() {
             title="Our Proven Partnerships"
             subtitle="Successful collaborations with the industry's best"
           />
-          <div className="grid grid-cols-2 gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
-            {PARTNERS.map((partner) => (
-              <div key={partner} className="rounded-2xl border border-slate-200 bg-white px-4 py-6 text-3xl font-black tracking-tight text-slate-700">
-                {partner}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {PARTNER_LOGOS.map((partner) => (
+              <div
+                key={partner.name}
+                className="grid min-h-28 place-items-center rounded-2xl border border-slate-200 bg-white px-4 py-5 shadow-sm"
+              >
+                {partner.src ? (
+                  <div className="relative h-12 w-full max-w-[130px]">
+                    <Image
+                      src={partner.src}
+                      alt={partner.name}
+                      fill
+                      sizes="130px"
+                      className="object-contain object-center"
+                    />
+                  </div>
+                ) : (
+                  <p className="text-2xl font-black tracking-tight text-slate-700">{partner.name}</p>
+                )}
               </div>
             ))}
           </div>
@@ -246,6 +282,17 @@ export function EnterprisePage() {
 
         <section id="edge" className="mx-auto mt-24 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title="The Accredian Edge" subtitle="Key aspects of our strategic training" />
+          <div className="mb-8 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <div className="relative h-56 sm:h-72">
+              <Image
+                src={EDGE_IMAGE}
+                alt="Accredian edge illustration"
+                fill
+                sizes="100vw"
+                className="object-contain object-center"
+              />
+            </div>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {EDGE_POINTS.map((point) => (
               <article key={point.title} className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -314,6 +361,17 @@ export function EnterprisePage() {
 
           <div className="mt-20 rounded-[2rem] bg-[#e8eef7] px-8 py-14 sm:px-10">
             <SectionHeading title="The CAT Framework" subtitle="Our proven approach to learning excellence" />
+            <div className="mb-10 overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+              <div className="relative h-52 sm:h-72">
+                <Image
+                  src={CAT_IMAGE}
+                  alt="CAT framework visual"
+                  fill
+                  sizes="100vw"
+                  className="object-contain object-center"
+                />
+              </div>
+            </div>
             <div className="grid gap-6 md:grid-cols-3">
               {CAT_STEPS.map((step) => (
                 <article key={step.title} className="rounded-2xl border border-[#2a72da] bg-white p-7 text-center">

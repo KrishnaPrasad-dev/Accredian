@@ -24,7 +24,14 @@ export const TRACK_RECORDS = [
   },
 ] as const;
 
-export const PARTNERS = ["Reliance", "HCL", "IBM", "L&T", "ADP", "BAYER"] as const;
+export const PARTNER_LOGOS = [
+  { name: "Reliance", src: "/reliance.png" },
+  { name: "HCL", src: "/hcl.png" },
+  { name: "IBM", src: "/ibm.png" },
+  { name: "L&T", src: undefined },
+  { name: "ADP", src: "/adp.svg" },
+  { name: "Bayer", src: "/bayer.svg" },
+] as const;
 
 export const EDGE_POINTS = [
   {

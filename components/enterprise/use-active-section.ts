@@ -16,18 +16,25 @@ export function useActiveSection(sectionIds: string[]) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        // Find sections that are intersecting (visible in viewport)
+        const visibleSections = entries.filter((entry) => entry.isIntersecting);
 
-        if (visibleSections.length) {
-          setActiveSection(visibleSections[0].target.id);
-        }
+        if (visibleSections.length === 0) return;
+
+        // Sort by which section is highest in the viewport
+        const topmost = visibleSections.reduce((prev, current) => {
+          const prevRect = prev.target.getBoundingClientRect();
+          const currRect = current.target.getBoundingClientRect();
+          // Choose the section closest to top of viewport
+          return Math.abs(currRect.top) < Math.abs(prevRect.top) ? current : prev;
+        });
+
+        setActiveSection(topmost.target.id);
       },
       {
         root: null,
-        rootMargin: "-25% 0px -60% 0px",
-        threshold: [0.2, 0.45, 0.7],
+        rootMargin: "-10% 0px -66% 0px",
+        threshold: 0,
       },
     );
 

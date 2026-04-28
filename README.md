@@ -2,7 +2,7 @@
 
 A partial clone of [enterprise.accredian.com](https://enterprise.accredian.com/) built as part of the Accredian Full Stack Developer Intern assignment.
 
-**Live Demo:** https://accredian-assignment-omega.vercel.app/  
+**Live Demo:** https://accredian-assesment.vercel.app
 **GitHub:** https://github.com/KrishnaPrasad-dev/Accredian
 
 ---

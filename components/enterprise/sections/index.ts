@@ -1,0 +1,10 @@
+export { Header } from "./Header";
+export { HeroSection } from "./HeroSection";
+export { StatsSection } from "./StatsSection";
+export { ClientsSection } from "./ClientsSection";
+export { EdgeSection } from "./EdgeSection";
+export { CATSection } from "./CATSection";
+export { HowItWorksSection } from "./HowItWorksSection";
+export { FAQSection } from "./FAQSection";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { Footer } from "./Footer";

@@ -1,3 +1,25 @@
+"use client";
+
+import {
+  Lightbulb,
+  Zap,
+  Users,
+  Database,
+  Settings,
+  Globe,
+  TrendingUp,
+} from "lucide-react";
+
+export const ICON_MAP: Record<string, React.ReactNode> = {
+  Lightbulb: <Lightbulb className="h-8 w-8 text-[#2a72da]" />,
+  Zap: <Zap className="h-8 w-8 text-[#2a72da]" />,
+  Users: <Users className="h-8 w-8 text-[#2a72da]" />,
+  Database: <Database className="h-8 w-8 text-[#2a72da]" />,
+  Settings: <Settings className="h-8 w-8 text-[#2a72da]" />,
+  Globe: <Globe className="h-8 w-8 text-[#2a72da]" />,
+  TrendingUp: <TrendingUp className="h-8 w-8 text-[#2a72da]" />,
+};
+
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "stats", label: "Stats" },

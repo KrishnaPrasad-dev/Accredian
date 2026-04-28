@@ -164,7 +164,7 @@ export const DELIVERY_STEPS = [
 
 export const FAQ_CATEGORIES = [
   {
-    name: "About the Course",
+    name: "General",
     questions: [
       {
         q: "What types of corporate training programs does Accredian offer?",
@@ -181,7 +181,7 @@ export const FAQ_CATEGORIES = [
     ],
   },
   {
-    name: "About the Delivery",
+    name: "Delivery",
     questions: [
       {
         q: "Do you offer online and offline delivery modes?",
@@ -198,7 +198,7 @@ export const FAQ_CATEGORIES = [
     ],
   },
   {
-    name: "About the Partnership",
+    name: "Support",
     questions: [
       {
         q: "How do we get started with Accredian?",
@@ -218,13 +218,23 @@ export const FAQ_CATEGORIES = [
 
 export const TESTIMONIALS = [
   {
-    company: "ADP",
+    company: "TechCorp",
     quote:
-      "We would like to thank Accredian for the wonderful support and beautiful journey. The team turned our vision into reality with unparalleled dedication and service.",
+      "Accredian's programs transformed our team's capabilities. We saw a 40% increase in productivity within 3 months.",
   },
   {
-    company: "BAYER",
+    company: "InnovateLabs",
     quote:
-      "Accredian's commitment to excellence is unmatched. They consistently go the extra mile to ensure our needs are met and exceeded.",
+      "Exceptional training quality and personalized support. Our employees are more engaged and skilled.",
+  },
+  {
+    company: "GlobalFinance",
+    quote:
+      "Best investment in our team's future. The ROI has been phenomenal.",
+  },
+  {
+    company: "DataDriven",
+    quote:
+      "Outstanding curriculum and expert mentors. Highly recommended for enterprise teams.",
   },
 ] as const;

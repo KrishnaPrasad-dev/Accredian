@@ -9,6 +9,19 @@ export const NAV_ITEMS = [
   { id: "testimonials", label: "Testimonials" },
 ] as const;
 
+
+import { Lightbulb, Zap, Users, Database, Settings, Globe, TrendingUp } from "lucide-react";
+
+export const ICON_MAP = {
+  Lightbulb,
+  Zap,
+  Users,
+  Database,
+  Settings,
+  Globe,
+  TrendingUp,
+} as const;
+
 export const TRACK_RECORDS = [
   {
     value: "10K+",

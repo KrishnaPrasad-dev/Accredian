@@ -36,14 +36,17 @@ export function EdgeSection() {
       <div className="mt-20">
         <SectionHeading title="Our Domain Expertise" subtitle="Specialized programs designed to fuel innovation" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DOMAINS.map((domain) => (
-            <Card key={domain.name} hover>
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#dbe7fb]">
-                {ICON_MAP[domain.icon]}
-              </div>
-              <p className="text-xl font-bold text-slate-900">{domain.name}</p>
-            </Card>
-          ))}
+          {DOMAINS.map((domain) => {
+  const Icon = ICON_MAP[domain.icon];
+  return (
+    <Card key={domain.name} hover>
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#dbe7fb]">
+        <Icon size={24} className="text-[#2a72da]" />
+      </div>
+      <p className="text-xl font-bold text-slate-900">{domain.name}</p>
+    </Card>
+  );
+})}
         </div>
       </div>
 

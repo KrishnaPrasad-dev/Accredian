@@ -65,13 +65,13 @@ export const EDGE_POINTS = [
 ] as const;
 
 export const DOMAINS = [
-  "Product & Innovation Hub",
-  "Gen-AI Mastery",
-  "Leadership Elevation",
-  "Tech & Data Insights",
-  "Operations Excellence",
-  "Digital Enterprise",
-  "Fintech Innovation Lab",
+  { name: "Product & Innovation Hub", icon: "Lightbulb" },
+  { name: "Gen-AI Mastery", icon: "Zap" },
+  { name: "Leadership Elevation", icon: "Users" },
+  { name: "Tech & Data Insights", icon: "Database" },
+  { name: "Operations Excellence", icon: "Settings" },
+  { name: "Digital Enterprise", icon: "Globe" },
+  { name: "Fintech Innovation Lab", icon: "TrendingUp" },
 ] as const;
 
 export const SEGMENTS = [

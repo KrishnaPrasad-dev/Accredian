@@ -3,6 +3,15 @@
 import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 import {
+  Lightbulb,
+  Zap,
+  Users,
+  Database,
+  Settings,
+  Globe,
+  TrendingUp,
+} from "lucide-react";
+import {
   AUDIENCE,
   CAT_STEPS,
   DELIVERY_STEPS,
@@ -21,6 +30,16 @@ const HERO_PRIMARY_IMAGE = "/imagehuman.png";
 const HERO_SECONDARY_IMAGE = "/acc.webp";
 const EDGE_IMAGE = "/accredian-edge-usp-v3.svg";
 const CAT_IMAGE = "/catV2.svg";
+
+const ICON_MAP: Record<string, React.ReactNode> = {
+  Lightbulb: <Lightbulb className="h-8 w-8 text-[#2a72da]" />,
+  Zap: <Zap className="h-8 w-8 text-[#2a72da]" />,
+  Users: <Users className="h-8 w-8 text-[#2a72da]" />,
+  Database: <Database className="h-8 w-8 text-[#2a72da]" />,
+  Settings: <Settings className="h-8 w-8 text-[#2a72da]" />,
+  Globe: <Globe className="h-8 w-8 text-[#2a72da]" />,
+  TrendingUp: <TrendingUp className="h-8 w-8 text-[#2a72da]" />,
+};
 
 type EnquiryForm = {
   name: string;
@@ -58,6 +77,15 @@ export function EnterprisePage() {
   const [submitType, setSubmitType] = useState<"success" | "error" | null>(null);
 
   const faqGroup = FAQ_CATEGORIES.find((category) => category.name === selectedCategory) ?? FAQ_CATEGORIES[0];
+
+  function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) {
+    e.preventDefault();
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      setMenuOpen(false);
+    }
+  }
 
   function validateForm(values: EnquiryForm) {
     if (!values.name.trim() || !values.email.trim() || !values.company.trim() || !values.message.trim()) {
@@ -144,6 +172,7 @@ export function EnterprisePage() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
                 aria-current={activeSection === item.id ? "page" : undefined}
                 className={`border-b-2 pb-2 text-sm font-semibold transition ${
                   activeSection === item.id
@@ -164,10 +193,10 @@ export function EnterprisePage() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`rounded-md px-2 py-2 text-sm font-semibold ${
                     activeSection === item.id ? "bg-blue-50 text-[#2a72da]" : "text-slate-700"
                   }`}
-                  onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
                 </a>
@@ -306,9 +335,11 @@ export function EnterprisePage() {
             <SectionHeading title="Our Domain Expertise" subtitle="Specialized programs designed to fuel innovation" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {DOMAINS.map((domain) => (
-                <article key={domain} className="rounded-2xl border border-slate-200 bg-white px-5 py-7 text-center shadow-sm">
-                  <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#dbe7fb]" />
-                  <p className="text-2xl font-bold text-slate-900">{domain}</p>
+                <article key={domain.name} className="rounded-2xl border border-slate-200 bg-white px-5 py-7 text-center shadow-sm hover:shadow-md hover:border-[#2a72da]/30 transition">
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#dbe7fb]">
+                    {ICON_MAP[domain.icon]}
+                  </div>
+                  <p className="text-xl font-bold text-slate-900">{domain.name}</p>
                 </article>
               ))}
             </div>
